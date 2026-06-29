@@ -1,0 +1,18 @@
+kind: python_service
+id: common.connectors.snowflake.execute
+name: Snowflake — Execute
+description: Run a non-SELECT statement (INSERT/UPDATE/DDL). Returns rowcount.
+script: connectors/snowflake/operations/execute/execute.py
+input:
+  snowflake_alias: { type: string, required: true, description: Snowflake connector instance alias. }
+  sql: { type: string, required: true, description: SQL statement. }
+  params: { type: any, required: false, description: Bind parameters. }
+output:
+  rows: { type: any }
+  rowcount: { type: integer }
+ui:
+  mode: form
+  operation: execute
+  fields:
+    - { name: sql, label: SQL, type: code, required: true }
+    - { name: params, label: Params (JSON), type: code, language: json }

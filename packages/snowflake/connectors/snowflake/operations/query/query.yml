@@ -1,0 +1,18 @@
+kind: python_service
+id: common.connectors.snowflake.query
+name: Snowflake — Query
+description: Run a SELECT and return rows as objects.
+script: connectors/snowflake/operations/query/query.py
+input:
+  snowflake_alias: { type: string, required: true, description: Snowflake connector instance alias. }
+  sql: { type: string, required: true, description: SQL SELECT statement. }
+  params: { type: any, required: false, description: Bind parameters (list or dict). }
+output:
+  rows: { type: any, description: Result rows. }
+  rowcount: { type: integer }
+ui:
+  mode: form
+  operation: query
+  fields:
+    - { name: sql, label: SQL, type: code, required: true }
+    - { name: params, label: Params (JSON), type: code, language: json }

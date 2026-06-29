@@ -1,0 +1,6 @@
+name: snowflake
+version: 1.0.0
+description: Snowflake — run SQL queries / statements via the Python connector.
+hidden: true
+dependencies:
+  - snowflake-connector-python

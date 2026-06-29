@@ -1,0 +1,46 @@
+kind: connector
+id: common.connectors.snowflake
+type: snowflake
+name: Snowflake
+description: Snowflake — run SQL queries / statements via the Python connector.
+icon: Snowflake
+fields:
+  account:
+    type: string
+    required: true
+    description: Account identifier (org-account).
+  user:
+    type: string
+    required: true
+    description: Username.
+  password:
+    type: string
+    required: true
+    secret: true
+    description: Password.
+  warehouse:
+    type: string
+    required: false
+    description: Default warehouse.
+  database:
+    type: string
+    required: false
+    description: Default database.
+  schema:
+    type: string
+    required: false
+    description: Default schema.
+  role:
+    type: string
+    required: false
+    description: Role.
+
+# ── Studio metadata (ignored by the engine validator) ──
+client: connectors/snowflake/client.py
+operations:
+  - common.connectors.snowflake.query
+  - common.connectors.snowflake.execute
+ui:
+  color: "#29b5e8"
+  group: Database
+  menu: Snowflake
